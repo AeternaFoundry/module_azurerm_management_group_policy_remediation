@@ -11,6 +11,11 @@ Optional:
     - parallel_deployments
     - policy_definition_reference_id
     - resource_count
+    - timeouts (block):
+        - create (optional)
+        - delete (optional)
+        - read (optional)
+        - update (optional)
 EOT
 
   type = map(object({
@@ -22,6 +27,12 @@ EOT
     parallel_deployments           = optional(number)
     policy_definition_reference_id = optional(string)
     resource_count                 = optional(number)
+    timeouts = optional(object({
+      create = optional(string)
+      delete = optional(string)
+      read   = optional(string)
+      update = optional(string)
+    }))
   }))
   validation {
     condition = alltrue([

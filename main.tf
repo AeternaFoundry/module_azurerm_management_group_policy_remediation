@@ -9,5 +9,15 @@ resource "azurerm_management_group_policy_remediation" "management_group_policy_
   parallel_deployments           = each.value.parallel_deployments
   policy_definition_reference_id = each.value.policy_definition_reference_id
   resource_count                 = each.value.resource_count
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+      read   = timeouts.value.read
+      update = timeouts.value.update
+    }
+  }
 }
 
