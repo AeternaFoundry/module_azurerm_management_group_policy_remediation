@@ -66,6 +66,14 @@ EOT
     ])
     error_message = "must be positive"
   }
-  # Note: 5 additional provider-side validators are enforced at apply time but not mirrored as validation{} blocks here (bespoke or non-mechanically-translatable).
+  validation {
+    condition = alltrue([
+      for k, v in var.management_group_policy_remediations : (
+        v.location_filters == null || (alltrue([for x in v.location_filters : length(trimspace(x)) > 0]))
+      )
+    ])
+    error_message = "must not be empty"
+  }
+  # Note: 4 additional provider-side validators are enforced at apply time but not mirrored as validation{} blocks here (bespoke or non-mechanically-translatable).
 }
 
